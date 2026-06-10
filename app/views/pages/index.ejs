@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 1 Exercício 1</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <h1>Classficação de Nadadores</h1>
+
+    <%
+        let cssErro = {"idade":""}
+        let msgErro = {"idade":""}
+
+        if(listaErros){
+            listaErros.errors.forEach( (itemErro) =>{
+                if(itemErro.path == "idade"){
+                    cssErro.idade = "erro";
+                    msgErro.idade = itemErro.msg
+                }
+            }
+
+            )
+        }
+
+    %>
+    <form action="/classificar" method="post">
+        <label for="idade">Digite a idade do nadador:</label> <br>
+        <input type="text" name="idade" id="idade" value="<%= valores.idade %>" class="<%= cssErro.idade %>"> <span><%= msgErro.idade %></span><br>
+        <button type="submit">Classificar</button>
+    </form>
+
+
+    <% 
+    
+        if(resultado){
+            // - chegou dados do servidor
+        %>
+            <h2>Categoria: <%= resultado.categoria %>    </h2>
+        <%
+        }else{
+            // - não chegou dados do servidor
+        %>
+            <h2>Não temos dados retornando do servidor</h2>
+            <%
+        }
+    
+    %>
+
+
+
+</body>
+</html>
